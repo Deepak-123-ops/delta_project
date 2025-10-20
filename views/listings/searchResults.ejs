@@ -1,0 +1,29 @@
+<style>
+  #search-bar {
+    text-decoration: none;
+    color: #fff;
+  }
+  .search-bar-btn {
+    background-color:#fe424d;
+    border: none;
+  }
+</style>
+<h2 class="text-center mt-3">
+  Results for "<%= q || "All" %>" 
+  <% if (country) { %> in <%= country %> <% } %>
+</h2>
+
+<div class="row mt-4">
+  <% listings.forEach(listing => { %>
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <img src="<%= listing.image.url %>" class="card-img-top" alt="search_img">
+        <div class="card-body">
+          <h5 class="card-title"><%= listing.title %></h5>
+          <p class="card-text"><%= listing.location %>, <%= listing.country %></p>
+          <button class="search-bar-btn"><a id="search-bar" href="/listings/<%= listing._id %>" class="btn btn-outline-primary">View</a></button>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>

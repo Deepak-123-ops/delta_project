@@ -1,0 +1,79 @@
+<style>
+  .search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+
+  .search-btn:hover {
+    background-color: hsl(356, 50%, 75%);
+  }
+
+  .search-btn i {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+
+  .search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 0.8rem;
+  }
+  .form-select {
+     background-color: #e8dc3e;
+     color: #fff;
+     border-radius: 1rem;
+  }
+  #first {
+    background-color: rgb(182, 174, 159);
+  }
+  #second {
+   background-color:rgb(197, 199, 188);
+  }
+  #third { 
+    background-color: rgb(222, 222, 209);
+  }
+  #fourth {
+    background-color:rgb(251, 243, 209);
+  }
+  #fifth {
+    background-color:rgb(230, 216, 195)F;
+  }
+</style>
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <form action="/listings/search" method="GET" class="d-flex" role="search">
+          <input class="form-control me-2 search-inp" type="search" name="q" placeholder="Search destinations" />
+          <select name="country" class="form-select w-auto mx-2">
+            <option id="first" value="">All Countries</option>
+            <option id="second" value="India">India</option>
+            <option id="third" value="USA">United States</option>
+            <option id="fourth" value="France">France</option>
+            <option id="fifth" value="Japan">Japan</option>
+          </select>
+          <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search
+          </button>
+        </form>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <% if(!currUser) { %>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+            <% } else { %>
+              <a class="nav-link" href="/logout"><b>Log out</b></a>
+              <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
